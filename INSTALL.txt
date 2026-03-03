@@ -1,0 +1,190 @@
+=====================================================
+ EXPEDIENTE UNICO DEL CONTRIBUYENTE
+ Municipio de Tepeaca - Laravel 10 / PHP 8.0 / Bootstrap 5
+=====================================================
+
+REQUISITOS:
+- PHP 8.0 o superior (verificar con: php -v)
+- Composer 2.x (verificar con: composer --version)
+- MySQL 5.7+ o MariaDB 10.3+
+- XAMPP, Laragon, o servidor web con PHP
+
+=====================================================
+ INSTALACION PASO A PASO
+=====================================================
+
+1. Descargar el ZIP y extraer la carpeta "laravel-project"
+   - Renombrar a "expediente-unico" (opcional)
+   - Mover a C:\xampp\htdocs\expediente-unico (si usas XAMPP)
+   - O a C:\laragon\www\expediente-unico (si usas Laragon)
+
+2. Abrir terminal/CMD en la carpeta del proyecto:
+   cd C:\xampp\htdocs\expediente-unico
+
+3. Instalar dependencias de Composer:
+   composer install
+
+4. Copiar el archivo de configuracion:
+   copy .env.example .env       (Windows)
+   cp .env.example .env         (Mac/Linux)
+
+5. Generar la clave de la aplicacion:
+   php artisan key:generate
+
+6. Crear la base de datos MySQL:
+   - Abrir phpMyAdmin (http://localhost/phpmyadmin)
+   - Importar directamente el archivo: database/expediente_unico.sql
+   - O crear manualmente: CREATE DATABASE expediente_unico;
+
+7. Configurar la conexion en el archivo .env:
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=expediente_unico
+   DB_USERNAME=root
+   DB_PASSWORD=
+
+8. Si NO importaste el SQL en el paso 6, ejecutar:
+   php artisan migrate
+   php artisan db:seed
+
+9. Iniciar el servidor de desarrollo:
+   php artisan serve
+
+10. Abrir en el navegador:
+    http://localhost:8000
+
+=====================================================
+ CREDENCIALES DE PRUEBA
+=====================================================
+ Rol                     | Usuario     | Contrasena
+ -----------------------|-------------|-------------
+ Administrador          | admin       | admin123
+ Industria y Comercio   | industria   | industria123
+ Desarrollo Urbano      | desarrollo  | desarrollo123
+ Proteccion Civil       | proteccion  | proteccion123
+
+=====================================================
+ SI OBTIENES ERRORES
+=====================================================
+
+Error: "Could not open input file: artisan"
+- Asegurate de que estas en la carpeta correcta del proyecto
+- Verifica que el archivo "artisan" existe en la raiz
+
+Error: "No application encryption key has been specified"
+- Ejecuta: php artisan key:generate
+
+Error: "SQLSTATE[HY000] [1049] Unknown database"
+- Crea la base de datos primero en phpMyAdmin
+- O ejecuta en MySQL: CREATE DATABASE expediente_unico;
+
+Error: "Class 'App\Http\Middleware\CheckRole' not found"
+- Ejecuta: composer dump-autoload
+
+Error: Permisos en storage/
+- Windows: no suele dar problema
+- Linux/Mac: chmod -R 775 storage bootstrap/cache
+
+=====================================================
+ ESTRUCTURA COMPLETA DEL PROYECTO
+=====================================================
+expediente-unico/
+  artisan                          <-- CLI de Laravel
+  server.php                       <-- Servidor dev
+  composer.json
+  .env.example
+  .gitignore
+  phpunit.xml
+  bootstrap/
+    app.php                        <-- Bootstrap de la app
+    cache/
+  config/
+    app.php                        <-- Config principal (timezone MX, locale es)
+    auth.php                       <-- Autenticacion
+    cache.php
+    cors.php
+    database.php                   <-- Conexion MySQL
+    filesystems.php                <-- Disco "documentos" para PDFs
+    hashing.php
+    logging.php
+    mail.php
+    sanctum.php
+    services.php
+    session.php
+    view.php
+  app/
+    Console/Kernel.php
+    Exceptions/Handler.php
+    Http/
+      Kernel.php                   <-- Registra todos los middleware
+      Controllers/
+        AuthController.php         <-- Login / Logout
+        DashboardController.php    <-- Dashboard por rol
+        UsuarioController.php      <-- CRUD usuarios + toggle + reset
+        ContribuyenteController.php
+        DocumentoController.php    <-- Upload PDF
+        ExpedienteController.php   <-- Expediente unico
+        PerfilAreaController.php   <-- 3 perfiles de area
+        RolController.php          <-- Permisos y roles
+        ConfiguracionController.php
+        VerificacionController.php <-- Tabla de verificacion
+      Middleware/
+        Authenticate.php
+        CheckRole.php              <-- Middleware de roles
+        EncryptCookies.php
+        PreventRequestsDuringMaintenance.php
+        RedirectIfAuthenticated.php
+        TrimStrings.php
+        TrustProxies.php
+        ValidateSignature.php
+        VerifyCsrfToken.php
+    Models/
+      User.php
+      Contribuyente.php
+      Documento.php
+    Providers/
+      AppServiceProvider.php
+      AuthServiceProvider.php
+      EventServiceProvider.php
+      RouteServiceProvider.php
+  database/
+    expediente_unico.sql           <-- SQL completo (importar en phpMyAdmin)
+    migrations/
+    seeders/
+  resources/views/
+    auth/
+      login.blade.php              <-- Pantalla de login
+    layouts/
+      admin.blade.php              <-- Layout maestro (sidebar + topbar + footer)
+    admin/
+      dashboard.blade.php          <-- Dashboard admin
+      usuarios/
+        index.blade.php            <-- Administrar usuarios
+        create.blade.php           <-- Agregar usuario
+      roles/
+        index.blade.php            <-- Permisos y roles
+      configuracion/
+        index.blade.php            <-- Configuracion del sistema
+      perfil/
+        industria-comercio.blade.php  <-- Panel Industria (12 servicios)
+        desarrollo-urbano.blade.php   <-- Panel Desarrollo (2 tramites)
+        proteccion-civil.blade.php    <-- Panel Proteccion (2 tramites)
+      verificacion/
+        index.blade.php            <-- Tabla de verificacion
+  routes/
+    web.php                        <-- Todas las rutas web
+    api.php
+    console.php
+    channels.php
+  storage/
+    app/documentos/                <-- Aqui se guardan los PDFs
+    app/public/
+    framework/cache/
+    framework/sessions/
+    framework/views/
+    logs/
+  public/
+    index.php                      <-- Entry point
+    .htaccess                      <-- Apache rewrite rules
+    images/                        <-- Colocar tepeaca-banner.jpeg aqui
